@@ -1,39 +1,27 @@
 # Terang
 
-See what an AI crawler can read on your page.
+A sample SEO and GEO report, in one page.
 
-Many AI crawlers do not run JavaScript. If a page builds its text with scripts, they get an empty page. Terang shows the text that is left, and the whole screen goes dark when there is nothing.
+**All data is made up.** The shop, its rivals and every result are invented. No search engine or AI assistant was measured.
 
-- Paste a page's HTML and see the readable text, in order
-- 12 checks, such as headings, structured data and canonical link, each with a fix
-- Works in the browser. Nothing is uploaded or saved
+## What is in it
 
-Terang is Malay for bright.
+- Google search: clicks, impressions, click rate and position, with two date ranges
+- Searches and pages, which can be sorted
+- AI answers: 12 questions checked across four assistants
+- Site health: speed scores and pages in Google
+- Work done and next steps
 
-## Run it
+## How it works
+
+- `site/data.js`: the made-up data. Totals are added up from the same daily rows, so charts and tables agree
+- `site/report.js`: turns the data into HTML and charts
+- `site/app.js`: filters, sorting and the chart reader
+- `build.mjs`: writes the whole report into `site/index.html`, so it can be read without running scripts
+
+There are no libraries.
 
 ```sh
-npm start
+npm test       # build and test
+npm start      # open it locally
 ```
-
-There is no build step. Any static file server works.
-
-## Test it
-
-```sh
-npm install
-npm test
-```
-
-## Files
-
-- `analyse.js`: reads the page and runs the checks
-- `app.js`: connects the checks to the screen
-- `samples.js`: the two sample pages, for a made-up umbrella shop
-
-## Limits
-
-- It reads one page at a time, from pasted HTML
-- It does not check speed, robots.txt, links from other sites, or text hidden with CSS
-- The 100-word minimum is this tool's own rule, not one set by a search engine
-- Passing every check means a page can be read. It does not mean an assistant will quote it

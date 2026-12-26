@@ -1,14 +1,12 @@
 {
   "name": "terang",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "See what AI crawlers can read on a page when they do not run scripts",
+  "description": "A sample SEO and GEO report with made-up data",
   "type": "module",
   "scripts": {
-    "start": "npx serve .",
-    "test": "node --test"
-  },
-  "devDependencies": {
-    "linkedom": "^0.18.0"
+    "build": "node build.mjs",
+    "start": "npx serve site",
+    "test": "node build.mjs && node --test"
   }
 }
