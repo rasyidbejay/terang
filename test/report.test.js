@@ -28,9 +28,9 @@ test('AI history and indexing totals match their details', () => {
   assert.equal(d.indexing.reasons.reduce((n, [, v]) => n + v, 0), d.indexing.total - d.indexing.indexed)
 })
 
-test('the built page has the whole report and says it is made up', async () => {
+test('the built page has the whole report and says the data is an example', async () => {
   const html = await readFile(new URL('../site/index.html', import.meta.url), 'utf8')
   assert.ok(!/<!--\w+-->/.test(html))
-  for (const text of ['all data are made up', 'umbrella repair ipoh', 'Next steps']) assert.ok(html.includes(text), text)
+  for (const text of ['examples, not real results', 'umbrella repair ipoh', 'Next steps']) assert.ok(html.includes(text), text)
   assert.equal(html.match(/<h1/g).length, 1)
 })

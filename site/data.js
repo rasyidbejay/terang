@@ -101,9 +101,9 @@ export const answers = questions.length * assistants.length
 export const inAnswers = (month) => history.reduce((n, h) => n + h[month], 0)
 export const rivals = [
   [shop.name, inAnswers(5)],
-  ['Payung Jaya (made up)', 29],
-  ['RainMate Store (made up)', 17],
-  ['Hujan Gear (made up)', 11],
+  ['Payung Jaya', 29],
+  ['RainMate Store', 17],
+  ['Hujan Gear', 11],
 ]
 
 // Google's own limits for a good and a poor score
